@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание рейсов</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .toolbar { margin: 20px auto; max-width: 800px; display: flex; gap: 10px; justify-content: center; }
+        .pagination { margin: 20px; display: flex; justify-content: center; gap: 5px; }
+        .pagination a { padding: 8px 12px; border: 1px solid #458B8B; text-decoration: none; color: black; }
+        .pagination a.active { background: #458B8B; color: white; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Наши рейсы</h1>
+        <a href="/items/add" class="btn-main">Добавить рейс ✈️</a>
+        <a href="/chat-page" class="btn-main" style="background: #2c3e50;">Открыть чат 💬</a>     
+    </div>
+
+    <div class="toolbar">
+        <form action="/items" method="GET" style="display: flex; gap: 5px;">
+            <input type="text" name="search" placeholder="Поиск по маршруту..." value="<%= search %>">
+            
+            <select name="sort">
+                <option value="none">Без сортировки</option>
+                <option value="asc" <%= sort === 'asc' ? 'selected' : '' %>>Название (А-Я)</option>
+                <option value="desc" <%= sort === 'desc' ? 'selected' : '' %>>Название (Я-А)</option>
+            </select>
+            
+            <button type="submit">Применить</button>
+            <a href="/items" style="text-decoration: none; font-size: 0.8em; align-self: center;">Сбросить</a>
+        </form>
+    </div>
+
+    <div class="container">
+        <% if (items.length > 0) { %>
+            <% items.forEach(item => { %>
+                <div class="card">
+                    <div class="card-controls">
+                        <a href="/items/edit/<%= item.id %>">✏️</a>
+                        <a href="/items/delete/<%= item.id %>" onclick="return confirm('Удалить?')">❌</a>
+                    </div>
+                    <h3><%= item.route %></h3>
+                    <p>Вылет: <b><%= item.dep %></b> | Прибытие: <b><%= item.arr %></b></p>
+                    <p>Статус: <span class="status"><%= item.status %></span></p>
+                    <div class="id-tag"><%= item.id %></div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>Ничего не найдено :(</p>
+        <% } %>
+    </div>
+
+    <div class="pagination">
+        <% for(let i = 1; i <= totalPages; i++) { %>
+            <a href="/items?page=<%= i %>&search=<%= search %>&sort=<%= sort %>" 
+               class="<%= currentPage === i ? 'active' : '' %>">
+               <%= i %>
+            </a>
+        <% } %>
+    </div>
+</body>
+</html>

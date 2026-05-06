@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать рейс</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        form { max-width: 400px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        input { width: 100%; padding: 8px; margin-bottom: 15px; box-sizing: border-box; }
+        button { background: #458B8B; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
+        .back-link { display: block; margin-top: 15px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h2>Редактирование рейса <%= item.id %></h2>
+    
+    <form action="/items/update/<%= item.id %>" method="POST">
+        <label>Маршрут:</label>
+        <input type="text" name="route" value="<%= item.route %>" required>
+
+        <label>Время вылета:</label>
+        <input type="text" name="dep" value="<%= item.dep %>" required>
+
+        <label>Время прибытия:</label>
+        <input type="text" name="arr" value="<%= item.arr %>" required>
+
+        <label>Статус:</label>
+        <input type="text" name="status" value="<%= item.status %>" required>
+
+        <button type="submit">Сохранить изменения</button>
+    </form>
+
+    <a href="/items" class="back-link">← Вернуться к списку</a>
+</body>
+</html>
