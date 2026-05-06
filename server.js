@@ -6,6 +6,9 @@ const { Server } = require('socket.io');
 const restRoutes = require('./rest');
 
 const app = express();
+app.get('/', (req, res) => {
+    res.redirect('/items');
+});
 const server = http.createServer(app); 
 const io = new Server(server); 
 
